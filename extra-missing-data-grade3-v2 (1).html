@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>مهارة حل المسألة: المعطيات الزائدة أو الناقصة (الصف الثالث)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap');
+    *{font-family:"Tajawal",system-ui,sans-serif}
+    .card{box-shadow:0 18px 60px rgba(15,23,42,.12)}
+    .btn{border-radius:18px;font-weight:800;padding:14px 18px}
+    .pill{border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px}
+    .shake{animation:shake .35s ease-in-out}
+    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(6px)}50%{transform:translateX(-6px)}75%{transform:translateX(4px)}}
+    .pop{animation:pop .35s ease-in-out}
+    @keyframes pop{0%{transform:scale(.98)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+    .checkItem{border-radius:18px;border:2px solid rgba(148,163,184,.35);background:#fff;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+    .checkItem:hover{border-color:rgba(236,72,153,.35)}
+    .kbd{font-weight:900;border:2px solid rgba(148,163,184,.45);border-radius:12px;padding:2px 8px;background:white}
+    table.price { width:100%; border-collapse: collapse; overflow:hidden; border-radius: 16px; }
+    table.price th, table.price td { border: 2px solid rgba(37,99,235,.65); padding: 10px 12px; text-align:center; font-weight: 800;}
+    table.price th { background: rgba(190,242,100,.45); color:#0f172a;}
+    table.price td { background: white; color:#0f172a;}
+  </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-amber-50">
+  <div class="max-w-6xl mx-auto px-4 py-6">
+    <!-- Header -->
+    <div class="bg-white/90 backdrop-blur rounded-3xl card p-6 border border-emerald-100">
+      <div class="text-center">
+        <div class="text-2xl md:text-3xl font-extrabold text-slate-800">مَهَارَةُ حَلِّ المَسْأَلَةِ</div>
+        <div class="mt-2 inline-block rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3">
+          <div class="font-extrabold text-emerald-800">فِكْرَةُ الدَّرْسِ</div>
+          <div class="text-slate-700 font-bold mt-1">أَحُلُّ المَسْأَلَةَ بِتَحْدِيدِ المُعْطَيَاتِ الزَّائِدَةِ أَو النَّاقِصَةِ.</div>
+        </div>
+        <div class="mt-2 text-slate-600">اقرئي المسألة، حددي المطلوب، ثم اختاري المعطيات الضرورية، وحددي الزائد/الناقص.</div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-2 justify-center">
+        <button id="tab-learn" class="btn bg-pink-600 text-white">تعلم</button>
+        <button id="tab-examples" class="btn bg-white text-slate-700 border-2 border-pink-200">أمثلة محلولة</button>
+        <button id="tab-practice" class="btn bg-white text-slate-700 border-2 border-pink-200">تدرب</button>
+      </div>
+    </div>
+
+    <div class="mt-6">
+      <!-- Learn -->
+      <section id="section-learn" class="bg-white rounded-3xl card p-6 border border-emerald-100">
+        <div class="grid lg:grid-cols-2 gap-4">
+          <div class="rounded-2xl p-5 bg-slate-50 border border-slate-200">
+            <div class="font-extrabold text-slate-800 text-lg mb-2">مفاهيم مهمة</div>
+            <ul class="list-disc pr-6 text-slate-700 leading-8">
+              <li><b>المعطيات:</b> معلومات موجودة في نص المسألة.</li>
+              <li><b>المطلوب:</b> السؤال الذي نبحث عن إجابته.</li>
+              <li><b>المعطيات الضرورية:</b> نحتاجها لحل المسألة.</li>
+              <li><b>المعطيات الزائدة:</b> معلومات لا نحتاجها للحل.</li>
+              <li><b>المعطيات الناقصة:</b> معلومة يجب أن تكون موجودة كي نحل المسألة.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl p-5 bg-amber-50 border border-amber-200">
+            <div class="font-extrabold text-slate-800 text-lg mb-2">خطوات الحل (أفهم–أخطط–أحل–أتحقق)</div>
+            <ol class="list-decimal pr-6 text-slate-700 leading-8">
+              <li><b>أفهم:</b> ما المطلوب؟ ما المعطيات؟</li>
+              <li><b>أخطط:</b> ما الضروري؟ ما الزائد؟ هل يوجد ناقص؟</li>
+              <li><b>أحل:</b> أختار العملية وأحسب (إذا المعطيات كاملة).</li>
+              <li><b>أتحقق:</b> هل الإجابة منطقية؟</li>
+            </ol>
+            <div class="mt-3 text-slate-600">
+              تلميح: <span class="kbd">هل أحتاج هذه المعلومة لأجيب عن السؤال؟</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Examples -->
+      <section id="section-examples" class="hidden bg-white rounded-3xl card p-6 border border-emerald-100">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+          <div class="font-extrabold text-xl text-slate-800">أمثلة محلولة</div>
+          <div class="text-sm text-slate-500">اضغطي على المثال لعرض الحل</div>
+        </div>
+        <div id="examplesList" class="grid md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- Practice -->
+      <section id="section-practice" class="hidden bg-white rounded-3xl card p-6 border border-emerald-100">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="font-extrabold text-xl text-slate-800">تدريب: حددي الضروري والزائد والناقص</div>
+            <div class="text-slate-600">١) اختاري المعطيات الضرورية ✅ ٢) حددي الناقص 🧩 ٣) اكتبي الإجابة إن أمكن.</div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3">
+            <div class="font-bold text-slate-700">النتيجة</div>
+            <div class="text-slate-700">⭐ <span id="score">٠</span> / <span id="total">٠</span></div>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-3 justify-center">
+          <button id="btnNew" class="btn bg-purple-600 text-white">سؤال جديد</button>
+          <button id="btnHint" class="btn bg-white border-2 border-purple-200 text-slate-700">تلميح 💡</button>
+          <button id="btnShow" class="btn bg-white border-2 border-slate-200 text-slate-700">أظهر الحل</button>
+        </div>
+
+        <div class="mt-6 grid lg:grid-cols-2 gap-6 items-start">
+          <!-- Problem -->
+          <div class="rounded-3xl border border-pink-100 bg-gradient-to-b from-white to-pink-50 p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div class="font-extrabold text-slate-800">المسألة</div>
+              <div id="tag" class="pill bg-white border border-pink-200 text-slate-700">—</div>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-slate-200 p-4">
+              <div class="font-extrabold text-slate-800 mb-2">نص المسألة</div>
+              <div id="story" class="text-slate-800 leading-8 font-bold"></div>
+              <div id="extraBlock" class="mt-3"></div>
+            </div>
+
+            <div class="mt-4 rounded-2xl bg-white border border-slate-200 p-4">
+              <div class="font-extrabold text-slate-800 mb-2">المطلوب</div>
+              <div id="question" class="text-slate-800 font-bold leading-7"></div>
+            </div>
+
+            <div class="mt-4">
+              <div class="font-extrabold text-slate-800 mb-2">حددي المعطيات الضرورية:</div>
+              <div id="givens" class="space-y-2"></div>
+              <div class="mt-2 text-sm text-slate-600">المعطيات التي لا تختارينها تُعدّ <b>زائدة</b>.</div>
+            </div>
+
+            <div class="mt-5 rounded-2xl bg-white border border-slate-200 p-4">
+              <div class="font-extrabold text-slate-800 mb-2">هل توجد معطيات ناقصة؟</div>
+              <div id="missingOptions" class="space-y-2"></div>
+            </div>
+
+            <div class="mt-5 rounded-2xl bg-white border border-slate-200 p-4">
+              <div class="font-extrabold text-slate-800 mb-2">الإجابة</div>
+              <div class="text-slate-600 mb-2">إذا كانت المسألة <b>ناقصة</b> اتركي خانة الإجابة فارغة.</div>
+
+              <div class="flex flex-wrap items-center justify-center gap-3" dir="rtl">
+                <input id="answer" inputmode="numeric" class="rounded-2xl border-4 border-pink-500 bg-white px-4 py-3 text-center text-2xl font-extrabold w-48 outline-none focus:ring-4 focus:ring-pink-200" placeholder="الإجابة" />
+                <button id="btnCheck" class="btn bg-emerald-600 text-white w-44">تحقق ✅</button>
+              </div>
+
+              <div class="mt-2 text-xs text-slate-500 text-center">يمكنك إدخال الأرقام العربية (١٢٣) أو الإنجليزية (123).</div>
+            </div>
+          </div>
+
+          <!-- Feedback -->
+          <div class="rounded-3xl border border-slate-200 bg-white p-5">
+            <div class="font-extrabold text-slate-800 mb-2">التغذية الراجعة</div>
+            <div id="feedback" class="text-slate-700 leading-8">
+              ابدئي بتحديد <b>المطلوب</b> ثم اختاري المعطيات الضرورية.
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mt-8 text-center text-slate-600">
+      <div class="bg-white/80 inline-block px-4 py-3 rounded-2xl border border-slate-200">
+        <span class="font-bold">أ/ فاطمة هزازي</span> • ملتقى معلمي ومعلمات الرياضيات • الملتقى التفاعلي
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Arabic helpers
+    const ar = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+    const toArabic = (n) => {
+      if (!Number.isFinite(n)) return '';
+      return String(Math.trunc(n)).split('').map(ch=>{
+        if (ch==='-') return '−';
+        const d = ch.charCodeAt(0)-48;
+        return (d>=0 && d<=9) ? ar[d] : ch;
+      }).join('');
+    };
+    function normDigits(str){
+      if (str == null) return "";
+      const map = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
+      return String(str).trim().split('').map(ch => map[ch] ?? ch).join('');
+    }
+
+    // Tabs
+    const tabs = [
+      {btn:'tab-learn', sec:'section-learn'},
+      {btn:'tab-examples', sec:'section-examples'},
+      {btn:'tab-practice', sec:'section-practice'}
+    ];
+    function setTab(activeBtnId){
+      tabs.forEach(t=>{
+        const b=document.getElementById(t.btn);
+        const s=document.getElementById(t.sec);
+        const active = t.btn===activeBtnId;
+        s.classList.toggle('hidden', !active);
+        b.className = active ? 'btn bg-pink-600 text-white' : 'btn bg-white text-slate-700 border-2 border-pink-200';
+      });
+    }
+    document.getElementById('tab-learn').onclick=()=>setTab('tab-learn');
+    document.getElementById('tab-examples').onclick=()=>setTab('tab-examples');
+    document.getElementById('tab-practice').onclick=()=>setTab('tab-practice');
+
+    // Problems (includes your attached table example)
+    const tableHtml = `
+      <div class="mt-4 rounded-2xl bg-white border border-slate-200 p-4">
+        <div class="font-extrabold text-slate-800 mb-2">جدول الأسعار</div>
+        <table class="price">
+          <thead>
+            <tr><th>السِّلْعَة</th><th>السِّعْرُ بالرِّيال</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>أقلام</td><td>٢</td></tr>
+            <tr><td>أوراق</td><td>١</td></tr>
+            <tr><td>ورق تجليد</td><td>٣</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    const problems = [
+      {
+        tag: "معطى زائد",
+        storyHtml: "يذهب الطلاب إلى المدرسة صباحًا. إذا كان هناك <b>٤</b> سيارات تنقل الطلاب إلى المدرسة، وكانت كل سيارة تنقل <b>٩</b> طلاب، وكان <b>نصف الطلاب في الصف الأول</b>.",
+        extraHtml: "",
+        question: "ما عدد الطلاب الذين يركبون في السيارات الأربع؟",
+        givens: [
+          {t:"هناك ٤ سيارات تنقل الطلاب إلى المدرسة.", needed:true},
+          {t:"كل سيارة تنقل ٩ طلاب.", needed:true},
+          {t:"نصف الطلاب في الصف الأول.", needed:false},
+          {t:"يذهب الطلاب إلى المدرسة صباحًا.", needed:false}
+        ],
+        missingOptions: ["لا توجد معطيات ناقصة", "عدد أيام الدراسة", "عدد الطلاب في الصف الأول"],
+        missingCorrect: "لا توجد معطيات ناقصة",
+        answer: 36,
+        solution: {
+          necessary: ["عدد السيارات (٤)", "عدد الطلاب في كل سيارة (٩)"],
+          extra: ["نصف الطلاب في الصف الأول", "صباحًا"],
+          steps: "نضرب عدد السيارات × عدد الطلاب في كل سيارة: ٤ × ٩ = ٣٦ طالبًا."
+        },
+        hint: "هل أحتاج (نصف الطلاب في الصف الأول) لأعرف عدد الطلاب في السيارات؟"
+      },
+      {
+        tag: "معطى زائد + ناقص",
+        storyHtml: "اشترى ناصر من المكتبة أشياء موضّحة في الجدول أدناه.",
+        extraHtml: tableHtml + `
+          <div class="mt-3 rounded-2xl bg-slate-50 border border-slate-200 p-4 text-slate-800 leading-8 font-bold">
+            اشترى ناصر <b>٣ أقلام</b> و<b>٢ ورق تجليد</b>.
+          </div>
+        `,
+        question: "كم ريالًا أعاد له البائع؟",
+        givens: [
+          {t:"سعر القلم ٢ ريال.", needed:true},
+          {t:"سعر ورق التجليد ٣ ريالات.", needed:true},
+          {t:"اشترى ٣ أقلام.", needed:true},
+          {t:"اشترى ٢ ورق تجليد.", needed:true},
+          {t:"سعر الأوراق ١ ريال.", needed:false}, // زائد (لم يذكر أنه اشترى أوراق)
+          {t:"المبلغ الذي دفعه ناصر للبائع.", needed:true} // ناقص في النص
+        ],
+        missingOptions: ["لا توجد معطيات ناقصة", "المبلغ الذي دفعه ناصر", "عدد الأقلام"],
+        missingCorrect: "المبلغ الذي دفعه ناصر",
+        answer: null, // لا يمكن إيجاد "الباقي" دون معرفة المدفوع
+        solution: {
+          necessary: ["أسعار السلع المطلوبة", "عدد الأقلام", "عدد ورق التجليد", "المبلغ الذي دفعه ناصر"],
+          extra: ["سعر الأوراق (زائد إذا لم يشتر أوراقًا)"],
+          steps: "لا يمكن إيجاد (كم ريالًا أعاد له البائع) لأننا لا نعرف المبلغ الذي دفعه ناصر. هذا معطى ناقص."
+        },
+        hint: "لإيجاد (الباقي) نحتاج أن نعرف: كم دفع ناصر للبائع؟"
+      },
+      {
+        tag: "معطى ناقص",
+        storyHtml: "في الحديقة <b>٦</b> شجرات، وأضيفت شجرات جديدة. كم عدد الشجرات الآن؟",
+        extraHtml: "",
+        question: "ما عدد الشجرات بعد الإضافة؟",
+        givens: [
+          {t:"في الحديقة ٦ شجرات.", needed:true},
+          {t:"أضيفت شجرات جديدة.", needed:true}
+        ],
+        missingOptions: ["لا توجد معطيات ناقصة", "عدد الشجرات التي أضيفت", "اسم الحديقة"],
+        missingCorrect: "عدد الشجرات التي أضيفت",
+        answer: null,
+        solution: {
+          necessary: ["عدد الشجرات في البداية", "عدد الشجرات المضافة"],
+          extra: [],
+          steps: "لا يمكن الحل لأننا لا نعرف (كم شجرة أضيفت). هذه معلومة ناقصة."
+        },
+        hint: "هل يوجد رقم يوضح (كم أضيف)؟"
+      }
+    ];
+
+    // Examples section (show first two)
+    function renderExamples(){
+      const container = document.getElementById('examplesList');
+      container.innerHTML = '';
+      problems.slice(0,2).forEach((p, idx)=>{
+        const ex = document.createElement('div');
+        ex.className = 'rounded-3xl border border-slate-200 bg-slate-50 p-5 cursor-pointer hover:shadow-lg transition';
+        ex.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="font-extrabold text-slate-800 text-lg">مثال ${toArabic(idx+1)} • <span class="text-pink-700">${p.tag}</span></div>
+            <div class="pill bg-white border border-slate-200 text-slate-700">اضغطي للشرح</div>
+          </div>
+          <div class="mt-3 text-slate-700 leading-8 font-bold">${p.storyHtml}</div>
+          ${p.extraHtml ? `<div class="mt-3">${p.extraHtml}</div>` : ``}
+          <div class="mt-3 text-slate-800"><b>المطلوب:</b> ${p.question}</div>
+          <div id="ex-${idx}" class="hidden mt-4 rounded-2xl bg-white border border-slate-200 p-4 text-slate-700 leading-8"></div>
+        `;
+        ex.onclick = ()=>{
+          const box = document.getElementById(`ex-${idx}`);
+          const open = !box.classList.contains('hidden');
+          if (open){ box.classList.add('hidden'); box.innerHTML=''; return; }
+          box.classList.remove('hidden');
+          box.innerHTML = `
+            <div class="font-extrabold text-slate-800 mb-2">الحل</div>
+            <div><b>المعطيات الضرورية:</b> ${p.solution.necessary.join('، ')}</div>
+            <div class="mt-1"><b>المعطيات الزائدة:</b> ${p.solution.extra.length ? p.solution.extra.join('، ') : 'لا يوجد'}</div>
+            <div class="mt-1"><b>المعطى الناقص:</b> ${p.missingCorrect}</div>
+            <div class="mt-2"><b>الخطوات:</b> ${p.solution.steps}</div>
+          `;
+        };
+        container.appendChild(ex);
+      });
+    }
+    renderExamples();
+
+    // Practice state
+    let state = { idx: 0, score: 0, total: 0, locked: false };
+
+    const scoreEl = document.getElementById('score');
+    const totalEl = document.getElementById('total');
+    const feedbackEl = document.getElementById('feedback');
+
+    function animateFeedback(kind){
+      feedbackEl.classList.remove('shake','pop');
+      void feedbackEl.offsetWidth;
+      feedbackEl.classList.add(kind==='good'?'pop':'shake');
+    }
+    function setFeedback(html, kind){
+      feedbackEl.innerHTML = html;
+      animateFeedback(kind);
+    }
+
+    function pickRandomProblem(){
+      state.idx = Math.floor(Math.random() * problems.length);
+      state.locked = false;
+      renderPractice();
+      setFeedback('اختاري المعطيات الضرورية، ثم حددي الناقص، ثم اكتبي الإجابة (أو اتركيها فارغة إذا ناقص).', 'good');
+    }
+
+    function renderPractice(){
+      const p = problems[state.idx];
+      document.getElementById('tag').textContent = p.tag;
+
+      const storyEl = document.getElementById('story');
+      storyEl.innerHTML = p.storyHtml;
+
+      const extraEl = document.getElementById('extraBlock');
+      extraEl.innerHTML = p.extraHtml || '';
+
+      document.getElementById('question').textContent = p.question;
+      document.getElementById('answer').value = '';
+
+      const givensEl = document.getElementById('givens');
+      givensEl.innerHTML = '';
+      p.givens.forEach((g, i)=>{
+        const row = document.createElement('label');
+        row.className = 'checkItem';
+        row.innerHTML = `
+          <input type="checkbox" class="mt-1 w-5 h-5 accent-pink-600" id="g-${i}">
+          <div class="text-slate-700 leading-7">${g.t}</div>
+        `;
+        givensEl.appendChild(row);
+      });
+
+      const missEl = document.getElementById('missingOptions');
+      missEl.innerHTML = '';
+      p.missingOptions.forEach((opt, i)=>{
+        const row = document.createElement('label');
+        row.className = 'checkItem';
+        row.innerHTML = `
+          <input type="radio" name="missing" class="mt-1 w-5 h-5 accent-purple-600" value="${opt}" ${i===0?'checked':''}>
+          <div class="text-slate-700 leading-7">${opt}</div>
+        `;
+        missEl.appendChild(row);
+      });
+    }
+
+    function getSelectedGivens(){
+      const p = problems[state.idx];
+      const selected = [];
+      p.givens.forEach((g,i)=>{
+        const cb = document.getElementById(`g-${i}`);
+        if (cb && cb.checked) selected.push(i);
+      });
+      return selected;
+    }
+
+    function getMissingChoice(){
+      const picked = document.querySelector('input[name="missing"]:checked');
+      return picked ? picked.value : null;
+    }
+
+    function sameSet(a,b){
+      if (a.length !== b.length) return false;
+      const sa = new Set(a), sb = new Set(b);
+      for (const x of sa) if (!sb.has(x)) return false;
+      return true;
+    }
+
+    function check(){
+      if (state.locked) return;
+      const p = problems[state.idx];
+
+      const selectedIdx = getSelectedGivens();
+      const shouldIdx = p.givens.map((g,i)=>g.needed?i:null).filter(x=>x!==null);
+
+      const missingChoice = getMissingChoice();
+      const okMissing = (missingChoice === p.missingCorrect);
+      const okGivens = sameSet(selectedIdx, shouldIdx);
+
+      const raw = normDigits(document.getElementById('answer').value).replace(/\D/g,'');
+      const userAnswer = raw==='' ? null : parseInt(raw,10);
+      const okAnswer = (p.answer === null) ? (userAnswer === null) : (userAnswer === p.answer);
+
+      state.total += 1;
+      const allCorrect = okGivens && okMissing && okAnswer;
+      if (allCorrect) state.score += 1;
+
+      scoreEl.textContent = toArabic(state.score);
+      totalEl.textContent = toArabic(state.total);
+      state.locked = true;
+
+      const necessary = shouldIdx.map(i=>p.givens[i].t);
+      const extra = p.givens.filter(g=>!g.needed).map(g=>g.t);
+
+      if (allCorrect){
+        setFeedback(`<div class="font-extrabold text-emerald-700 text-lg">أحسنتِ! ✅</div>
+          <div class="mt-2"><b>الخطوات:</b> ${p.solution.steps}</div>`, 'good');
+      } else {
+        setFeedback(`<div class="font-extrabold text-rose-700 text-lg">لنراجع معًا 💡</div>
+          <div class="mt-2 rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="font-extrabold text-slate-800 mb-1">التصحيح</div>
+            <div><b>المعطيات الضرورية:</b> ${necessary.join('، ')}</div>
+            <div class="mt-1"><b>المعطيات الزائدة:</b> ${extra.length?extra.join('، '):'لا يوجد'}</div>
+            <div class="mt-1"><b>المعطى الناقص:</b> ${p.missingCorrect}</div>
+            <div class="mt-2"><b>الحل:</b> ${p.solution.steps}</div>
+            <div class="mt-2"><b>الإجابة:</b> ${p.answer===null ? 'اتركي الإجابة فارغة لأن هناك معطى ناقص.' : toArabic(p.answer)}</div>
+          </div>`, 'bad');
+      }
+    }
+
+    function hint(){
+      const p = problems[state.idx];
+      setFeedback(`<div class="font-extrabold text-slate-800">تلميح 💡</div>
+        <div class="mt-1">${p.hint}</div>
+        <div class="mt-2">ابدئي بالمطلوب ثم اختاري ما يساعدك للإجابة.</div>`, 'good');
+    }
+
+    function showSolution(){
+      const p = problems[state.idx];
+      const necessary = p.givens.filter(g=>g.needed).map(g=>g.t);
+      const extra = p.givens.filter(g=>!g.needed).map(g=>g.t);
+      setFeedback(`<div class="font-extrabold text-slate-800">الحل ✅</div>
+        <div class="mt-2"><b>المعطيات الضرورية:</b> ${necessary.join('، ')}</div>
+        <div class="mt-1"><b>المعطيات الزائدة:</b> ${extra.length?extra.join('، '):'لا يوجد'}</div>
+        <div class="mt-1"><b>المعطى الناقص:</b> ${p.missingCorrect}</div>
+        <div class="mt-2"><b>الخطوات:</b> ${p.solution.steps}</div>
+        <div class="mt-2"><b>الإجابة:</b> ${p.answer===null ? 'لا يمكن تحديد إجابة رقمية بدون المعطى الناقص.' : toArabic(p.answer)}</div>`, 'good');
+    }
+
+    document.getElementById('btnNew').onclick = pickRandomProblem;
+    document.getElementById('btnHint').onclick = hint;
+    document.getElementById('btnShow').onclick = showSolution;
+    document.getElementById('btnCheck').onclick = check;
+    document.getElementById('answer').addEventListener('keydown', (e)=>{ if (e.key==='Enter') check(); });
+
+    scoreEl.textContent = toArabic(0);
+    totalEl.textContent = toArabic(0);
+    pickRandomProblem();
+    setTab('tab-learn');
+  </script>
+</body>
+</html>
